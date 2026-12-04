@@ -454,9 +454,9 @@ export const galleryEntries: GalleryEntry[] = [
     description:
       "Animated logo and wallpaper for the Deadpool & Wolverine film.",
     imageUrls: [
-      "/img/gallery/logo/Deadpool & Wolverine.gif",
-      "/img/gallery/logo/Deadpool & Wolverine.png",
-      "/img/gallery/wallpaper/Deadpool & Wolverine.png",
+      "/img/gallery/logo/deadpool-and-wolverine.gif",
+      "/img/gallery/logo/deadpool-and-wolverine.png",
+      "/img/gallery/wallpaper/deadpool-and-wolverine.png",
     ],
     date: new Date("2024-07-26"),
     previewImageIndex: 1,
