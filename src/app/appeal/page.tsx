@@ -58,7 +58,10 @@ export default function AppealPage() {
           <ol>
             <li>
               Join the{" "}
-              <LinkStyled href={config.postOfficeInviteUrl || "#"}>
+              <LinkStyled
+                href={config.postOfficeInviteUrl || "#"}
+                onClick={() => window.umami?.track("invite_click")}
+              >
                 Marvel Discord Post Office
               </LinkStyled>{" "}
               server.

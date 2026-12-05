@@ -86,14 +86,21 @@ const ButtonStyle = styled.button`
 const Button = ({
   href,
   newTag = false,
+  onClick,
   children,
 }: {
   href: string;
   newTag?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
   children: React.ReactNode;
 }) => {
   return (
-    <Link href={href} target={newTag ? "_blank" : "_self"} rel="noreferrer">
+    <Link
+      href={href}
+      target={newTag ? "_blank" : "_self"}
+      rel="noreferrer"
+      onClick={onClick}
+    >
       <ButtonStyle>
         <p>⇀ {children}</p>
       </ButtonStyle>
@@ -153,12 +160,18 @@ export default function Home() {
               </Subtitle>
             </HeadingWrapper>
             <Buttons>
-              <Button href="/invite">Join the server</Button>
+              <Button
+                href="/invite"
+                onClick={() => window.umami?.track("invite_click")}
+              >
+                Join the server
+              </Button>
               <Button href="/appeal">Make a ban appeal</Button>
               <Button href="/gallery">View the gallery</Button>
               <Button
                 href={config.publicPollsBaseUrl || "https://polls.marvelcord.com"}
                 newTag
+                onClick={() => window.umami?.track("polls_click")}
               >
                 Vote on polls
               </Button>
