@@ -52,7 +52,7 @@ export default function AppealPage() {
     <ContentWrapper>
       <TextWrapper>
         <TextContent>
-          <h1>Appeals</h1>
+          <h1>Marvel Discord Ban Appeal</h1>
           <h2>Help, how can I get unbanned?</h2>
           <p>To appeal a ban, please follow the instructions below.</p>
           <ol>
