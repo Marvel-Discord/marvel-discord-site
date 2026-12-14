@@ -629,4 +629,15 @@ export const galleryEntries: GalleryEntry[] = [
     date: new Date("2026-10-14"),
     creator: "Rocked03",
   },
+  {
+    title: "Avengers: Doomsday",
+    description: "Logo and banner for the Avengers: Doomsday film.",
+    imageUrls: [
+      "/img/gallery/logo/Doomsday.png",
+      "/img/gallery/banner/Doomsday.png",
+      "/img/gallery/banner/Doomsday w text.png",
+    ],
+    date: new Date("2026-12-18"),
+    creator: "Rocked03",
+  },
 ];
