@@ -1,4 +1,5 @@
 import Navbar from "./navbar";
+import config from "@/app/config/config";
 import styled from "styled-components";
 import type { ReactNode } from "react";
 import Footer from "./footer";
@@ -36,7 +37,7 @@ export function ContentWrapper({
 }: ContentWrapperProps) {
   return (
     <ContentFull>
-      {showNavbar && <Navbar />}
+      {showNavbar && <Navbar pollsBaseUrl={config.publicPollsBaseUrl} />}
       <ContentStyle>{children}</ContentStyle>
       {showFooter && <Footer />}
     </ContentFull>
