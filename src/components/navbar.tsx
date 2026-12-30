@@ -1,11 +1,11 @@
 "use client";
 
+import SiteNav from "@/components/site-nav";
 import { useIsMobile } from "@/utils/isMobile";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import styled from "styled-components";
 
-const NavbarStyle = styled.nav`
+const NavbarStyle = styled.header`
   align-items: start;
   display: flex;
   justify-content: space-between;
@@ -27,10 +27,12 @@ const Center = styled.div`
   align-items: center;
   display: flex;
   flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.25rem;
   justify-content: center;
 `;
 
-const Title = styled(Link)`
+const Title = styled.a`
   align-items: center;
   display: flex;
   font-size: 3rem;
@@ -56,10 +58,15 @@ const Logo = styled.img`
 
 interface NavbarProps {
   leftComponent?: ReactNode;
+  pollsBaseUrl?: string;
   rightComponent?: ReactNode;
 }
 
-export default function Navbar({ leftComponent, rightComponent }: NavbarProps) {
+export default function Navbar({
+  leftComponent,
+  pollsBaseUrl,
+  rightComponent,
+}: NavbarProps) {
   const isMobile = useIsMobile();
 
   return (
@@ -73,6 +80,7 @@ export default function Navbar({ leftComponent, rightComponent }: NavbarProps) {
           {(!(leftComponent || rightComponent) || !isMobile) &&
             "Marvel Discord"}
         </Title>
+        <SiteNav pollsBaseUrl={pollsBaseUrl} />
       </Center>
       <Section style={{ justifyContent: "flex-end" }}>
         {rightComponent ?? <div />}

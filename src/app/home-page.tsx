@@ -168,13 +168,15 @@ export default function Home() {
               </Button>
               <Button href="/appeal">Make a ban appeal</Button>
               <Button href="/gallery">View the gallery</Button>
-              <Button
-                href={config.publicPollsBaseUrl || "https://polls.marvelcord.com"}
-                newTag
-                onClick={() => window.umami?.track("polls_click")}
-              >
-                Vote on polls
-              </Button>
+              {config.publicPollsBaseUrl && (
+                <Button
+                  href={config.publicPollsBaseUrl}
+                  newTag
+                  onClick={() => window.umami?.track("polls_click")}
+                >
+                  Vote on polls
+                </Button>
+              )}
             </Buttons>
           </TextWrapper>
         </BodyWrapper>
